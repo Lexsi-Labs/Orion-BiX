@@ -195,7 +195,7 @@ class ColEmbedding(nn.Module):
             embeddings = first_embeddings.unsqueeze(0).repeat(B, 1, 1, 1)
             first_pattern = feature_shuffles[0]
             for i in range(1, B):
-                mapping = self.map_feature_shuffle(first_pattern, feature_shuffles[i])
+                mapping = self.map_feature_shuffle(feature_shuffles[i], first_pattern)
                 if self.reserve_cls_tokens > 0:
                     mapping = [m + self.reserve_cls_tokens for m in mapping]
                     mapping = list(range(self.reserve_cls_tokens)) + mapping
